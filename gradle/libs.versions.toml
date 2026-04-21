@@ -10,6 +10,7 @@ material = "1.13.0"
 gson = "2.11.0"
 pahoMqtt = "1.2.5"
 workManager = "2.9.1"
+mavenPublish = "0.29.0"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -26,4 +27,5 @@ work = { module = "androidx.work:work-runtime-ktx", version.ref = "workManager" 
 android-application = { id = "com.android.application", version.ref = "agp" }
 kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 android-library = { id = "com.android.library", version.ref = "agp" }
+maven-publish = { id = "com.vanniktech.maven.publish", version.ref = "mavenPublish" }
 
