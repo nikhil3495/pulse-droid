@@ -1,0 +1,102 @@
+name: Publish Release to Maven Central
+
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+jobs:
+  publish:
+    name: Publish to Maven Central
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+      packages: write
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: 'gradle'
+
+      - name: Grant Execute Permission for Gradlew
+        run: chmod +x gradlew
+
+      - name: Read Version from gradle.properties
+        id: version
+        run: |
+          VERSION=$(grep "VERSION_NAME=" gradle.properties | cut -d'=' -f2)
+          echo "Publishing version: $VERSION"
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+
+      - name: Clean Gradle Build
+        run: |
+          echo "Cleaning Gradle build..."
+          ./gradlew clean --no-daemon --stacktrace
+
+      - name: Build Library
+        run: |
+          echo "Building pulse-mqtt library..."
+          ./gradlew :pulse-mqtt:assembleRelease --no-daemon --stacktrace
+
+      - name: Run Tests
+        run: |
+          echo "Running tests..."
+          ./gradlew :pulse-mqtt:test --no-daemon --stacktrace
+
+      - name: Publish to Maven Central
+        env:
+          ORG_GRADLE_PROJECT_mavenCentralUsername: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
+          ORG_GRADLE_PROJECT_mavenCentralPassword: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
+          ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ secrets.SIGNING_KEY }}
+          ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: ${{ secrets.SIGNING_PASSWORD }}
+        run: |
+          echo "Publishing to Maven Central..."
+          ./gradlew :pulse-mqtt:publishToMavenCentral --no-daemon --no-parallel --stacktrace
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v1
+        with:
+          tag_name: v${{ steps.version.outputs.version }}
+          name: Release v${{ steps.version.outputs.version }}
+          body: |
+            ## 🚀 Pulse MQTT v${{ steps.version.outputs.version }}
+            
+            ### 📦 Installation
+            
+            Add to your `build.gradle.kts`:
+            
+            ```kotlin
+            dependencies {
+                implementation("com.eternal.kits:pulse-mqtt:${{ steps.version.outputs.version }}")
+            }
+            ```
+            
+            ### 📚 Documentation
+            
+            See the [documentation](https://github.com/Zomato/pulse-android) for usage examples.
+            
+            ### 🔗 Maven Central
+            
+            Available on [Maven Central](https://central.sonatype.com/artifact/com.eternal.kits/pulse-mqtt/${{ steps.version.outputs.version }})
+          draft: false
+          prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Notify Success
+        if: success()
+        run: |
+          echo "✅ Successfully published pulse-mqtt:${{ steps.version.outputs.version }} to Maven Central"
+          echo "📦 Artifact: com.eternal.kits:pulse-mqtt:${{ steps.version.outputs.version }}"
+          echo "🔗 Check Maven Central: https://central.sonatype.com/artifact/com.eternal.kits/pulse-mqtt"

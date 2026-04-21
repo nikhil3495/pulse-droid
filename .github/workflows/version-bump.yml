@@ -1,0 +1,79 @@
+name: Version Bump
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version bump workflow'
+        required: false
+        type: string
+
+jobs:
+  version-bump:
+    name: Bump Version
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Configure Git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+      - name: Determine New Version
+        id: version
+        run: |
+          if [ -n "${{ github.event.inputs.version }}" ]; then
+            NEW_VERSION="${{ github.event.inputs.version }}"
+            echo "Using manually specified version: $NEW_VERSION"
+          else
+            CURRENT_VERSION=$(grep "VERSION_NAME=" gradle.properties | cut -d'=' -f2)
+            echo "Current version: $CURRENT_VERSION"
+          
+            MAJOR=$(echo $CURRENT_VERSION | cut -d'.' -f1)
+            MINOR=$(echo $CURRENT_VERSION | cut -d'.' -f2)
+            PATCH=$(echo $CURRENT_VERSION | cut -d'.' -f3)
+          
+            if [ $PATCH -lt 9 ]; then
+              PATCH=$((PATCH + 1))
+            elif [ $MINOR -lt 9 ]; then
+              MINOR=$((MINOR + 1))
+              PATCH=0
+            else
+              MAJOR=$((MAJOR + 1))
+              MINOR=0
+              PATCH=0
+            fi
+          
+            NEW_VERSION="$MAJOR.$MINOR.$PATCH"
+            echo "Auto-incremented version: $NEW_VERSION"
+          fi
+          echo "version=$NEW_VERSION" >> $GITHUB_OUTPUT
+
+      - name: Update gradle.properties
+        run: |
+          sed -i "s/VERSION_NAME=.*/VERSION_NAME=${{ steps.version.outputs.version }}/" gradle.properties
+          echo "Updated gradle.properties with version ${{ steps.version.outputs.version }}"
+          cat gradle.properties | grep VERSION_NAME
+
+      - name: Commit Changes
+        run: |
+          git add gradle.properties
+          git commit -m "chore: bump version to ${{ steps.version.outputs.version }}"
+          git push origin ${{ github.ref_name }}
+
+      - name: Create PR to Master
+        if: github.ref_name == 'dev'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh pr create \
+            --title "chore: release v${{ steps.version.outputs.version }}" \
+            --body "Automated version bump to ${{ steps.version.outputs.version }}" \
+            --base master \
+            --head dev

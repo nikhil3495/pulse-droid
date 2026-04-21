@@ -1,0 +1,28 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 180" fill="none">
+  <!-- Central broker circle -->
+  <circle cx="140" cy="80" r="30" fill="#E23744" opacity="0.1" stroke="#E23744" stroke-width="1.5"/>
+  <text x="140" y="76" font-family="sans-serif" font-size="10" fill="#E23744" text-anchor="middle" font-weight="bold">MQTT</text>
+  <text x="140" y="90" font-family="sans-serif" font-size="9" fill="#E23744" text-anchor="middle">Broker</text>
+  <!-- Topic channels radiating out -->
+  <line x1="110" y1="80" x2="55" y2="55" stroke="#4A90D9" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="110" y1="80" x2="55" y2="105" stroke="#6BCB77" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="170" y1="80" x2="225" y2="55" stroke="#9B59B6" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="170" y1="80" x2="225" y2="105" stroke="#FFD93D" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <!-- Subscriber nodes -->
+  <circle cx="45" cy="50" r="14" fill="#4A90D9" opacity="0.15" stroke="#4A90D9" stroke-width="1.5"/>
+  <text x="45" y="54" font-family="sans-serif" font-size="14" fill="#4A90D9" text-anchor="middle">📱</text>
+  
+  <circle cx="45" cy="110" r="14" fill="#6BCB77" opacity="0.15" stroke="#6BCB77" stroke-width="1.5"/>
+  <text x="45" y="114" font-family="sans-serif" font-size="14" fill="#6BCB77" text-anchor="middle">📱</text>
+  
+  <circle cx="235" cy="50" r="14" fill="#9B59B6" opacity="0.15" stroke="#9B59B6" stroke-width="1.5"/>
+  <text x="235" y="54" font-family="sans-serif" font-size="14" fill="#9B59B6" text-anchor="middle">📱</text>
+  
+  <circle cx="235" cy="110" r="14" fill="#FFD93D" opacity="0.15" stroke="#CC9900" stroke-width="1.5"/>
+  <text x="235" y="114" font-family="sans-serif" font-size="14" fill="#CC9900" text-anchor="middle">📱</text>
+  <!-- Auto-resubscribe indicator -->
+  <path d="M125 120 A20 20 0 1 1 155 120" stroke="#E23744" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  <path d="M152 114 L157 121 L149 123" stroke="#E23744" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="140" y="148" font-family="sans-serif" font-size="9" fill="#E23744" text-anchor="middle">auto-resubscribe</text>
+</svg>

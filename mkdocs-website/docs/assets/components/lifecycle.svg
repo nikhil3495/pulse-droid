@@ -1,0 +1,38 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 180" fill="none">
+  <!-- Circular lifecycle flow -->
+  <!-- Center -->
+  <circle cx="140" cy="85" r="55" stroke="#E0E0E0" stroke-width="1" fill="none" stroke-dasharray="6 3"/>
+  <!-- Init node -->
+  <circle cx="140" cy="30" r="16" fill="#4A90D9" opacity="0.15" stroke="#4A90D9" stroke-width="1.5"/>
+  <text x="140" y="34" font-family="sans-serif" font-size="8" fill="#4A90D9" text-anchor="middle" font-weight="bold">Init</text>
+  <!-- Connect node -->
+  <circle cx="193" cy="55" r="16" fill="#6BCB77" opacity="0.15" stroke="#6BCB77" stroke-width="1.5"/>
+  <text x="193" y="59" font-family="sans-serif" font-size="7" fill="#6BCB77" text-anchor="middle" font-weight="bold">Connect</text>
+  <!-- Subscribe node -->
+  <circle cx="193" cy="115" r="16" fill="#9B59B6" opacity="0.15" stroke="#9B59B6" stroke-width="1.5"/>
+  <text x="193" y="112" font-family="sans-serif" font-size="6.5" fill="#9B59B6" text-anchor="middle" font-weight="bold">Sub-</text>
+  <text x="193" y="121" font-family="sans-serif" font-size="6.5" fill="#9B59B6" text-anchor="middle" font-weight="bold">scribe</text>
+  <!-- Receive node -->
+  <circle cx="140" cy="140" r="16" fill="#FFD93D" opacity="0.2" stroke="#CC9900" stroke-width="1.5"/>
+  <text x="140" y="143" font-family="sans-serif" font-size="7" fill="#CC9900" text-anchor="middle" font-weight="bold">Receive</text>
+  <!-- Disconnect node -->
+  <circle cx="87" cy="115" r="16" fill="#FF6B6B" opacity="0.15" stroke="#FF6B6B" stroke-width="1.5"/>
+  <text x="87" y="112" font-family="sans-serif" font-size="6" fill="#FF6B6B" text-anchor="middle" font-weight="bold">Discon-</text>
+  <text x="87" y="121" font-family="sans-serif" font-size="6" fill="#FF6B6B" text-anchor="middle" font-weight="bold">nect</text>
+  <!-- Cleanup node -->
+  <circle cx="87" cy="55" r="16" fill="#E23744" opacity="0.15" stroke="#E23744" stroke-width="1.5"/>
+  <text x="87" y="58" font-family="sans-serif" font-size="7" fill="#E23744" text-anchor="middle" font-weight="bold">Cleanup</text>
+  <!-- Arrows connecting nodes clockwise -->
+  <path d="M154 36 L180 47" stroke="#4A90D9" stroke-width="1.5" stroke-linecap="round" marker-end="url(#lcArrow)"/>
+  <path d="M197 71 L197 99" stroke="#6BCB77" stroke-width="1.5" stroke-linecap="round" marker-end="url(#lcArrow)"/>
+  <path d="M180 123 L156 135" stroke="#9B59B6" stroke-width="1.5" stroke-linecap="round" marker-end="url(#lcArrow)"/>
+  <path d="M124 135 L100 123" stroke="#CC9900" stroke-width="1.5" stroke-linecap="round" marker-end="url(#lcArrow)"/>
+  <path d="M83 99 L83 71" stroke="#FF6B6B" stroke-width="1.5" stroke-linecap="round" marker-end="url(#lcArrow)"/>
+  <path d="M100 47 L126 36" stroke="#E23744" stroke-width="1.5" stroke-linecap="round" marker-end="url(#lcArrow)"/>
+  <defs>
+    <marker id="lcArrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6" fill="none" stroke="#888" stroke-width="1"/>
+    </marker>
+  </defs>
+</svg>
