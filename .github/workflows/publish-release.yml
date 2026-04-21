@@ -17,7 +17,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-          token: ${{ secrets.GITHUB_TOKEN }}
+          token: ${{ env.GITHUB_BOT_PAC }}
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
@@ -89,7 +89,7 @@ jobs:
           draft: false
           prerelease: false
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ env.GITHUB_BOT_PAC }}
 
       - name: Notify Success
         if: success()
