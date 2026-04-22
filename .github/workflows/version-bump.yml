@@ -11,7 +11,7 @@ on:
 jobs:
   version-bump:
     name: Bump Version
-    runs-on: [ self-hosted, od, android, 16v,acc-infraprod, arch-x64 ]
+    runs-on: [ self-hosted, od, android, 16v, acc-infraprod, arch-x64 ]
 
     permissions:
       contents: write
@@ -23,6 +23,7 @@ jobs:
         with:
           fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Configure Git
         run: |
           git config user.name "github-actions[bot]"
@@ -37,11 +38,11 @@ jobs:
           else
             CURRENT_VERSION=$(grep "VERSION_NAME=" gradle.properties | cut -d'=' -f2)
             echo "Current version: $CURRENT_VERSION"
-          
+
             MAJOR=$(echo $CURRENT_VERSION | cut -d'.' -f1)
             MINOR=$(echo $CURRENT_VERSION | cut -d'.' -f2)
             PATCH=$(echo $CURRENT_VERSION | cut -d'.' -f3)
-          
+
             if [ $PATCH -lt 9 ]; then
               PATCH=$((PATCH + 1))
             elif [ $MINOR -lt 9 ]; then
@@ -52,11 +53,18 @@ jobs:
               MINOR=0
               PATCH=0
             fi
-          
+
             NEW_VERSION="$MAJOR.$MINOR.$PATCH"
             echo "Auto-incremented version: $NEW_VERSION"
           fi
           echo "version=$NEW_VERSION" >> $GITHUB_OUTPUT
+
+      - name: Create Release Branch
+        id: branch
+        run: |
+          RELEASE_BRANCH="new/release/v${{ steps.version.outputs.version }}"
+          git checkout -b "$RELEASE_BRANCH"
+          echo "branch=$RELEASE_BRANCH" >> $GITHUB_OUTPUT
 
       - name: Update gradle.properties
         run: |
@@ -64,11 +72,29 @@ jobs:
           echo "Updated gradle.properties with version ${{ steps.version.outputs.version }}"
           cat gradle.properties | grep VERSION_NAME
 
-      - name: Commit Changes
+      - name: Commit and Push Release Branch
         run: |
           git add gradle.properties
           git commit -m "chore: bump version to ${{ steps.version.outputs.version }}"
-          git push origin ${{ github.ref_name }}
+          git push origin "${{ steps.branch.outputs.branch }}"
+
+      - name: Create PR to dev
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh pr create \
+            --title "chore: release v${{ steps.version.outputs.version }}" \
+            --body "$(cat <<'EOF'
+          ## Version Bump
+
+          Automated version bump to **${{ steps.version.outputs.version }}**
+
+          ### Changes
+          - Updated \`gradle.properties\` → \`VERSION_NAME=${{ steps.version.outputs.version }}\`
+          EOF
+          )" \
+            --base dev \
+            --head "${{ steps.branch.outputs.branch }}"
 
       - name: Create PR to Master
         if: github.ref_name == 'dev'
