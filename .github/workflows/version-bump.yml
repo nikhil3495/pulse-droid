@@ -13,6 +13,10 @@ jobs:
     name: Bump Version
     runs-on: [ self-hosted, od, android, 16v,acc-infraprod, arch-x64 ]
 
+    permissions:
+      contents: write
+      pull-requests: write
+
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
