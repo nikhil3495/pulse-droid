@@ -11,7 +11,7 @@ on:
 jobs:
   version-bump:
     name: Bump Version
-    runs-on: ubuntu-latest
+    runs-on: [ self-hosted, od, android, 16v,acc-infraprod, arch-x64 ]
 
     steps:
       - name: Checkout Repository

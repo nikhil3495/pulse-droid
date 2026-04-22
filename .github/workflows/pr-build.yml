@@ -8,7 +8,7 @@ on:
 jobs:
   build:
     name: Build App & pulse-mqtt Module
-    runs-on: ubuntu-latest
+    runs-on: [ self-hosted, od, android, 16v,acc-infraprod, arch-x64 ]
 
     permissions:
       contents: read
