@@ -95,14 +95,3 @@ jobs:
           )" \
             --base dev \
             --head "${{ steps.branch.outputs.branch }}"
-
-      - name: Create PR to Master
-        if: github.ref_name == 'dev'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          gh pr create \
-            --title "chore: release v${{ steps.version.outputs.version }}" \
-            --body "Automated version bump to ${{ steps.version.outputs.version }}" \
-            --base master \
-            --head dev
