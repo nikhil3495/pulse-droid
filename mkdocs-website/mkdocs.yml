@@ -40,7 +40,6 @@ nav:
       - Command Architecture: concepts/command-architecture.md
       - Type-Safe Messages: concepts/type-safe-messages.md
       - Connection Management: concepts/connection-management.md
-      - Error Handling: concepts/error-handling.md
       - Lifecycle: concepts/lifecycle.md
   - Features:
       - Overview: features/overview.md
@@ -53,9 +52,9 @@ nav:
       - Commands: api/commands.md
       - Connection Options: api/connection-options.md
       - Retry Policies: api/retry-policies.md
-      - Listeners: api/listeners.md
       - Data Classes: api/data-classes.md
   - FAQ: faq.md
+  - Security: security.md
   - Contributing: contributing.md
 
 plugins:

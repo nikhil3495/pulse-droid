@@ -38,7 +38,7 @@ override fun getNetworkConfig(): NetworkMonitoringConfig {
 
 ## Receiving Network Events
 
-Implement [`MqttUpdatesListener.onInternetConnectionStatusChanged`](../api/listeners.md):
+Implement [`MqttUpdatesListener.onInternetConnectionStatusChanged`]:
 
 ```kotlin
 class NetworkAwareListener : MqttUpdatesListener {
