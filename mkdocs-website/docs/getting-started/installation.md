@@ -80,7 +80,7 @@ gson = "2.10.1"
 workManager = "2.9.0"
 
 [libraries]
-pulse-mqtt = { module = "com.zomato.pulsemqtt:pulse-mqtt", version.ref = "pulseMqtt" }
+pulse-mqtt = { module = "com.eternal.kits:pulse-mqtt", version.ref = "pulseMqtt" }
 gson = { module = "com.google.code.gson:gson", version.ref = "gson" }
 androidx-work-runtime = { module = "androidx.work:work-runtime-ktx", version.ref = "workManager" }
 ```
