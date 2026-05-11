@@ -66,35 +66,56 @@ jobs:
           echo "Publishing to Maven Central..."
           ./gradlew :pulse-mqtt:publishToMavenCentral --no-daemon --no-parallel --stacktrace
 
-      - name: Create GitHub Release
-        uses: softprops/action-gh-release@v1
-        with:
-          tag_name: v${{ steps.version.outputs.version }}
-          name: Release v${{ steps.version.outputs.version }}
-          body: |
-            ## 🚀 Pulse MQTT v${{ steps.version.outputs.version }}
-            
-            ### 📦 Installation
-            
-            Add to your `build.gradle.kts`:
-            
-            ```kotlin
-            dependencies {
-                implementation("com.eternal.kits:pulse-mqtt:${{ steps.version.outputs.version }}")
-            }
-            ```
-            
-            ### 📚 Documentation
-            
-            See the [documentation](https://github.com/Zomato/pulse-android) for usage examples.
-            
-            ### 🔗 Maven Central
-            
-            Available on [Maven Central](https://central.sonatype.com/artifact/com.eternal.kits/pulse-mqtt/${{ steps.version.outputs.version }})
-          draft: false
-          prerelease: false
+      - name: Create GitHub Release using GitHub CLI
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          version="${{ steps.version.outputs.version }}"
+
+          # Create release notes
+          cat > release_notes.md << EOF
+          ## 🚀 Pulse MQTT v${version}
+
+          ### 📦 Installation
+
+          #### Gradle (Kotlin DSL)
+          \`\`\`kotlin
+          dependencies {
+              implementation("com.eternal.kits:pulse-mqtt:${version}")
+          }
+          \`\`\`
+
+          #### Gradle (Groovy DSL)
+          \`\`\`groovy
+          implementation 'com.eternal.kits:pulse-mqtt:${version}'
+          \`\`\`
+
+          ### 📚 Documentation
+
+          See the documentation:
+          https://github.com/Zomato/pulse-android
+
+          ### 🔗 Maven Central
+
+          https://central.sonatype.com/artifact/com.eternal.kits/pulse-mqtt/${version}
+
+          ---
+
+          **Full Changelog**:
+          https://github.com/${{ github.repository }}/commits/v${version}
+          EOF
+
+          # Create and push tag
+          git tag "v${version}"
+          git push origin "v${version}"
+
+          # Create GitHub release
+          gh release create "v${version}" \
+            --title "Release v${version}" \
+            --notes-file release_notes.md \
+            --latest
+
+          echo "✅ GitHub release created successfully!"
 
       - name: Notify Success
         if: success()
