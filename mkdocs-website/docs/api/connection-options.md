@@ -361,4 +361,3 @@ pulseMqttKit.submitCommand(ConnectCommand(connectionOptions = connectionOptions)
 - [ConnectCommand](commands.md#connectcommand) - Using connection options
 - [Auto-Subscription](../features/auto-subscription.md) - Automatic resubscription feature
 - [Network Monitoring](../features/network-monitoring.md) - Network-aware reconnection
-- [Security](../advanced/security.md) - Securing MQTT connections

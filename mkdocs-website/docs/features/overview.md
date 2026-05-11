@@ -76,7 +76,7 @@ Chain commands with dependencies - subscribe waits for connect automatically.
 ```kotlin
 SubscribeCommand(
     topicConfigs = topics,
-    dependsOn = listOf(connectCommand)
+    dependencies = listOf(connectCommand)
 )
 ```
 

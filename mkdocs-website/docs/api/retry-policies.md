@@ -333,5 +333,3 @@ pulseMqttKit.addListener(object : MqttUpdatesListener {
 
 - [Commands API](commands.md) - Using retry policies with commands
 - [Connection Options](connection-options.md) - Connection configuration
-- [Error Handling](../concepts/error-handling.md) - Understanding MQTT errors
-- [Best Practices](../examples/best-practices.md) - Production recommendations

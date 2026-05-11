@@ -608,4 +608,3 @@ Each health check:
 
 - Learn about [Network Monitoring](network-monitoring.md)
 - Explore [Connection Management](../concepts/connection-management.md)
-- See [Health Monitoring Examples](../examples/health-monitoring.md)

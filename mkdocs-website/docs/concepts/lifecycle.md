@@ -84,29 +84,6 @@ pulseMqttKit.addListener(object : MqttUpdatesListener {
 })
 ```
 
-### 3. Initialization Best Practices
-
-```kotlin
-// ✓ Good - Initialize in Application class
-class MyApplication : Application() {
-    val mqttKit = PulseMqttKit()
-    
-    override fun onCreate() {
-        super.onCreate()
-        mqttKit.initialize(this, MyMqttBridge(this))
-    }
-}
-
-// ✗ Bad - Initializing in Activity
-class MainActivity : Activity() {
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        // Don't create here - will be recreated on rotation
-        val mqttKit = PulseMqttKit()
-        mqttKit.initialize(this, bridge)
-    }
-}
-```
 
 ## Connection Phase
 
@@ -366,15 +343,6 @@ fun logout() {
         navigateToLogin()
     }
 }
-
-// ✗ Bad - Shutdown in Activity
-class MainActivity : Activity() {
-    override fun onDestroy() {
-        super.onDestroy()
-        // Don't shutdown here - Activity may be recreated
-        mqttKit.shutDown {}
-    }
-}
 ```
 
 ## Lifecycle Management Patterns
@@ -512,101 +480,8 @@ class MqttViewModel(application: Application) : AndroidViewModel(application) {
 }
 ```
 
-## State Management
 
-### 1. Tracking Connection State
 
-```kotlin
-class ConnectionStateManager {
-    
-    private val _state = MutableStateFlow(ConnectionState.DISCONNECTED)
-    val state: StateFlow<ConnectionState> = _state.asStateFlow()
-    
-    enum class ConnectionState {
-        DISCONNECTED,
-        CONNECTING,
-        CONNECTED,
-        RECONNECTING,
-        DISCONNECTING
-    }
-    
-    fun updateState(newState: ConnectionState) {
-        _state.value = newState
-    }
-}
-```
-
-### 2. Command Queue Management
-
-```kotlin
-class CommandQueueManager {
-    
-    private val pendingCommands = mutableListOf<MqttCommand>()
-    
-    fun enqueueCommand(command: MqttCommand) {
-        if (!isConnected()) {
-            pendingCommands.add(command)
-        } else {
-            submitCommand(command)
-        }
-    }
-    
-    fun flushQueue() {
-        if (isConnected()) {
-            pendingCommands.forEach { submitCommand(it) }
-            pendingCommands.clear()
-        }
-    }
-}
-```
-
-## Resource Management
-
-### 1. Memory Management
-
-```kotlin
-class ResourceAwareMqttManager {
-    
-    override fun onTrimMemory(level: Int) {
-        when (level) {
-            ComponentCallbacks2.TRIM_MEMORY_RUNNING_CRITICAL,
-            ComponentCallbacks2.TRIM_MEMORY_COMPLETE -> {
-                // Critical memory pressure - consider disconnecting
-                mqttKit.stopHealthMonitoring()
-                mqttKit.submitCommand(DisconnectCommand())
-            }
-            ComponentCallbacks2.TRIM_MEMORY_BACKGROUND -> {
-                // App in background - reduce monitoring frequency
-                reconfigureHealthMonitoring(lessBudget Frequent = true)
-            }
-        }
-    }
-}
-```
-
-### 2. Battery Optimization
-
-```kotlin
-class BatteryOptimizedMqttManager {
-    
-    fun adjustForBatteryLevel(batteryLevel: Int) {
-        when {
-            batteryLevel < 15 -> {
-                // Low battery - reduce activity
-                mqttKit.stopHealthMonitoring()
-            }
-            batteryLevel < 30 -> {
-                // Medium battery - reduce frequency
-                reconfigureHealthMonitoring(frequency = 60)
-            }
-            else -> {
-                // Normal battery - full monitoring
-                mqttKit.startHealthMonitoring()
-            }
-        }
-    }
-}
-```
 
 ## Best Practices
 
@@ -619,43 +494,7 @@ class BatteryOptimizedMqttManager {
 7. **Error Handling**: Handle all lifecycle transition errors
 8. **Testing**: Test all lifecycle scenarios thoroughly
 
-## Common Patterns
 
-### Singleton Pattern
-
-```kotlin
-object MqttSingleton {
-    private var instance: PulseMqttKit? = null
-    
-    fun getInstance(context: Context): PulseMqttKit {
-        return instance ?: synchronized(this) {
-            instance ?: PulseMqttKit().also {
-                it.initialize(context, MyMqttBridge(context))
-                instance = it
-            }
-        }
-    }
-}
-```
-
-### Dependency Injection
-
-```kotlin
-@Module
-class MqttModule {
-    
-    @Provides
-    @Singleton
-    fun providePulseMqttKit(
-        @ApplicationContext context: Context,
-        bridge: PulseMqttKitBridge
-    ): PulseMqttKit {
-        return PulseMqttKit().apply {
-            initialize(context, bridge)
-        }
-    }
-}
-```
 
 ## Next Steps
 
