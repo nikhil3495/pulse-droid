@@ -28,7 +28,7 @@ import com.google.gson.annotations.Expose
  * - WebSocket: `ws://broker.example.com:9001`
  * - WebSocket Secure: `wss://broker.example.com:9443`
  *
- * @property serverUri MQTT broker URI (required, supports tcp://, ssl://, ws://, wss://)
+ * @property serverUri MQTT broker URI (required, supports tcp://, ws://, wss://)
  * @property clientId Unique client identifier (required, max 23 characters for MQTT 3.1)
  * @property username Authentication username (optional)
  * @property password Authentication password (optional)

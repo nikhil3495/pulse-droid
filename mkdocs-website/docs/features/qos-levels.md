@@ -579,5 +579,4 @@ PublishCommand(
 
 - Learn about [Command Architecture](../concepts/command-architecture.md)
 - Configure [Retry Policies](../concepts/retry-policies.md)
-- Implement [Error Handling](../concepts/error-handling.md)
 - Explore [Type-Safe Messages](../concepts/type-safe-messages.md)

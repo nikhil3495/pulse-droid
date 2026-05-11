@@ -555,4 +555,3 @@ subscriptions = 100+ topics  // Very slow, consider redesign
 
 - Learn about [Health Monitoring](health-monitoring.md)
 - Explore [QoS Levels](qos-levels.md)
-- See [Subscription Examples](../examples/subscriptions.md)

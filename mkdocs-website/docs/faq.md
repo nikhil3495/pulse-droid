@@ -30,10 +30,6 @@ Yes, you need `INTERNET` and `ACCESS_NETWORK_STATE` permissions. See [Installati
 
 Enable health monitoring and network monitoring for automatic reconnection. See [Health Monitoring](features/health-monitoring.md).
 
-### Messages not being received
-
-Check your subscription QoS levels and ensure topics are correctly subscribed. See [Subscribing](features/subscribing.md).
-
 ## Need More Help?
 
-- Check our [GitHub Issues](https://github.com/Zomato/pulse-mqtt/issues)
+- Check our [GitHub Issues](https://github.com/Zomato/pulse-android/issues)

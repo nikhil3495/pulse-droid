@@ -145,7 +145,7 @@ pulseMqttKit.submitCommand(unsubscribeCommand)
 
 ### Lifecycle Callbacks
 
-Track command execution through [`MqttUpdatesListener`](../api/listeners.md):
+Track command execution through [`MqttUpdatesListener`]:
 
 ```kotlin
 class MyMqttListener : MqttUpdatesListener {
@@ -285,4 +285,3 @@ commands.forEach { pulseMqttKit.submitCommand(it) }
 
 - Learn about [Retry Policies](retry-policies.md)
 - Explore [Type-Safe Messages](type-safe-messages.md)
-- See [Command Examples](../examples/commands.md)

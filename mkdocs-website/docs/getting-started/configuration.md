@@ -116,7 +116,7 @@ val connectionOptions = ConnectionOptions(
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-| `serverUri` | String | Required | MQTT broker URI (tcp://, ssl://, ws://, wss://) |
+| `serverUri` | String | Required | MQTT broker URI (tcp://, ws://, wss://) |
 | `clientId` | String | Required | Unique client identifier |
 | `username` | String? | null | Authentication username |
 | `password` | String? | null | Authentication password |

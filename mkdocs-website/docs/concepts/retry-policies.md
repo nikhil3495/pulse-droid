@@ -200,7 +200,7 @@ val publishCommand = PublishCommand(
 
 ## Monitoring Retries
 
-Track retry attempts through [`MqttUpdatesListener`](../api/listeners.md):
+Track retry attempts through [`MqttUpdatesListener`]:
 
 ```kotlin
 class RetryMonitoringListener : MqttUpdatesListener {
