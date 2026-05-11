@@ -12,7 +12,7 @@ This guide will help you add Pulse MQTT to your Android project.
 
 Add Pulse MQTT and required dependencies to your app's `build.gradle`:
 
-=== "build.gradle.kts (Kotlin DSL)"
+"build.gradle.kts (Kotlin DSL)"
 
 ```kotlin
     dependencies {
@@ -27,7 +27,7 @@ Add Pulse MQTT and required dependencies to your app's `build.gradle`:
     }
 ```
 
-=== "build.gradle (Groovy)"
+"build.gradle (Groovy)"
 
 ```groovy
     dependencies {
