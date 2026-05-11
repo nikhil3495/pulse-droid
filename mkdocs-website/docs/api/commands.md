@@ -427,5 +427,4 @@ All commands are thread-safe and can be submitted from any thread. Command execu
 
 - [Connection Options](connection-options.md) - Configuration for connections
 - [Retry Policies](retry-policies.md) - Retry strategy configuration
-- [Listeners](listeners.md) - Event handling
 - [Data Classes](data-classes.md) - Result and configuration classes

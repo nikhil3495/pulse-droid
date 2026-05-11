@@ -78,8 +78,6 @@ pulseMqttKit.addListener(ConnectionMonitor())
 // TCP (unencrypted)
 serverUri = "tcp://broker.example.com:1883"
 
-// SSL/TLS (encrypted)
-serverUri = "ssl://broker.example.com:8883"
 
 // WebSocket
 serverUri = "ws://broker.example.com:9001"
