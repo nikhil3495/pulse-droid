@@ -1,0 +1,88 @@
+
+site_name: 'Pulse'
+site_description: "A robust, production-ready Android MQTT client library built on Eclipse Paho, providing advanced features like command-based architecture, retry policies, health monitoring, and automatic reconnection."
+site_url: https://zomato.github.io/pulse-droid
+docs_dir: 'docs'
+site_dir: '../docs'
+
+repo_name: 'Zomato/pulse-droid'
+repo_url: https://github.com/Zomato/pulse-droid
+
+extra_css:
+  - stylesheets/extra.css
+
+theme:
+  name: material
+  favicon: assets/logo.png
+  logo: assets/logo.png
+  icon:
+    repo: fontawesome/brands/github
+  font:
+    text: Fira Sans
+    code: JetBrains Mono
+  features:
+    - navigation.sections
+    - search.suggest
+    - search.highlight
+    - content.tabs.link
+    - content.code.copy
+  language: en
+  palette:
+    primary: custom
+
+nav:
+  - Pulse: index.md
+  - Getting Started:
+      - Installation: getting-started/installation.md
+      - Quick Start: getting-started/quick-start.md
+      - Configuration: getting-started/configuration.md
+  - Core Concepts:
+      - Command Architecture: concepts/command-architecture.md
+      - Type-Safe Messages: concepts/type-safe-messages.md
+      - Connection Management: concepts/connection-management.md
+      - Lifecycle: concepts/lifecycle.md
+  - Features:
+      - Overview: features/overview.md
+      - Retry Policies: concepts/retry-policies.md
+      - Auto-Subscription: features/auto-subscription.md
+      - Health Monitoring: features/health-monitoring.md
+      - Network Monitoring: features/network-monitoring.md
+      - QoS Levels: features/qos-levels.md
+  - API Reference:
+      - Commands: api/commands.md
+      - Connection Options: api/connection-options.md
+      - Retry Policies: api/retry-policies.md
+      - Data Classes: api/data-classes.md
+  - FAQ: faq.md
+  - Security: security.md
+  - Contributing: contributing.md
+
+plugins:
+  - search
+  - tags
+
+markdown_extensions:
+  - toc:
+      permalink: true
+      toc_depth: 3
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.details
+  - pymdownx.tilde
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+
+copyright: |
+  <a href="https://github.com/Zomato/pulse-droid">Copyright © 2026 Zomato. Licensed under Apache 2.0</a>
